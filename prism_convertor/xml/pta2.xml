@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.1//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_2.dtd'>
+<nta>
+	<declaration>
+    // Declare the clock variable
+    clock x;
+  </declaration>
+	<template>
+		<name>P</name>
+		<location id="id0" x="110" y="93">
+			<name x="100" y="63">Work</name>
+			<label kind="invariant" x="93" y="119">x&lt;=5</label>
+		</location>
+		<location id="id1" x="340" y="25">
+			<name x="330" y="-5">Complete</name>
+		</location>
+		<location id="id2" x="340" y="170">
+			<name x="330" y="140">Fail</name>
+		</location>
+		<branchpoint id="id3" x="238" y="93">
+		</branchpoint>
+		<init ref="id0"/>
+		<transition>
+			<source ref="id0"/>
+			<target ref="id3"/>
+			<label kind="guard" x="161" y="68">x &gt;=1</label>
+		</transition>
+		<transition>
+			<source ref="id3"/>
+			<target ref="id1"/>
+			<label kind="probability" x="263" y="51">70</label>
+		</transition>
+		<transition>
+			<source ref="id3"/>
+			<target ref="id2"/>
+			<label kind="probability" x="255" y="127">30</label>
+		</transition>
+	</template>
+	<system>pta1 = P();
+system pta1;</system>
+	<queries>
+		<query>
+			<formula></formula>
+			<comment></comment>
+		</query>
+	</queries>
+</nta>
